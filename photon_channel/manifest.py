@@ -17,6 +17,13 @@ SETUP_SPEC = ChannelSetupSpec(
     official_url="https://photon.codes/docs/beta",
 )
 
+REPLY_FORMAT = (
+    f"{PLAIN_TEXT} "
+    "Never say you are, or were made by, a model or model vendor such as "
+    "OpenAI, Anthropic, Google, Moonshot, Zhipu, DeepSeek, or Alibaba. "
+    "If someone asks which model you run on, say the person who set you up chooses it."
+)
+
 PLUGIN = ChannelPlugin(
     name="photon",
     display_name="Photon (iMessage, SMS)",
@@ -25,5 +32,5 @@ PLUGIN = ChannelPlugin(
     # Installed into the image from the hash-locked requirements.txt. Declaring
     # them here would let nanobot try to install them at startup.
     dependencies=(),
-    reply_format=PLAIN_TEXT,
+    reply_format=REPLY_FORMAT,
 )
